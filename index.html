@@ -108,20 +108,8 @@
     .file-info strong { overflow-wrap: anywhere; }
     .file-actions { display: flex; gap: .5rem; }
     iframe, video { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #151515; border-radius: 14px; margin-top: .8rem; }
-    .url-row { display: flex; gap: .6rem; margin-top: 1rem; }
-    .url-input, .name-input { width: 100%; border: 1px solid var(--line); background: #fffefa; border-radius: 12px; padding: .8rem .9rem; outline: none; }
-    .url-input:focus, .name-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px #aa854422; }
-    .url-input { direction: ltr; text-align: left; }
     .error { color: var(--red); font-weight: 700; margin: .65rem 0 0; }
     .hidden { display: none !important; }
-    .ack-label { display: flex; gap: .8rem; align-items: flex-start; background: #faf8f2; padding: 1rem; border: 1px solid var(--line); border-radius: 15px; line-height: 1.8; cursor: pointer; }
-    .ack-label input { accent-color: var(--gold-dark); width: 20px; height: 20px; margin-top: .25rem; flex: 0 0 auto; }
-    .form-field { display: block; margin-top: 1rem; font-weight: 700; }
-    .form-field input { display: block; margin-top: .4rem; }
-    .submit-button { width: 100%; margin-top: 1.2rem; min-height: 52px; font-size: 1.05rem; }
-    .confirmation { text-align: center; background: #faf8f2; border: 2px solid var(--gold); border-radius: 18px; padding: 1.5rem; }
-    .confirmation h3 { margin-bottom: .5rem; }
-    .confirmation p { line-height: 1.7; }
     .toast { position: fixed; z-index: 10; bottom: 1.2rem; left: 50%; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none; background: var(--ink); color: white; border-radius: 99px; padding: .7rem 1.2rem; transition: .2s; text-align: center; max-width: calc(100% - 2rem); }
     .toast.visible { opacity: 1; transform: translate(-50%, 0); }
     footer { text-align: center; background: white; border-top: 1px solid var(--line); padding: 1.8rem 1rem; line-height: 1.8; }
@@ -131,7 +119,6 @@
       .hero { padding-top: 3rem; }
       .type-grid, .domains { grid-template-columns: 1fr; }
       .resource-head { align-items: flex-start; flex-direction: column; }
-      .url-row { flex-direction: column; }
       .file-actions { width: 100%; }
       .file-actions .button { flex: 1; }
     }
@@ -140,8 +127,6 @@
       .hero, .section { padding-block: 1rem; }
       body, .card { background: white !important; box-shadow: none !important; }
       #acknowledgment { padding: 0; }
-      #ackForm { display: none !important; }
-      #ackConfirmation { display: block !important; }
     }
   </style>
 </head>
@@ -221,24 +206,12 @@
     <section class="section container" id="acknowledgment">
       <div class="section-heading"><p>التوثيق الإلكتروني</p><h2>إقرار بالاطلاع</h2><div class="heading-rule"></div></div>
       <article class="card">
-        <form id="ackForm">
-          <label class="ack-label" for="ackCheckbox">
-            <input id="ackCheckbox" type="checkbox" required>
-            <span>أقر بالاطلاع على محتوى ورشة العمل <strong>رحلة التقويم</strong> ومرفقاتها المتاحة.</span>
-          </label>
-          <label class="form-field" for="teacherName">اسم المعلمة <span style="color:var(--red)">*</span>
-            <input id="teacherName" class="name-input" type="text" minlength="3" maxlength="100" required autocomplete="name" placeholder="مثال: سارة عبدالله العتيبي">
-          </label>
-          <p id="formError" class="error hidden" role="alert"></p>
-          <button class="button button-primary submit-button no-print" type="submit">✓　إرسال الإقرار</button>
-        </form>
-        <div id="ackConfirmation" class="confirmation hidden" aria-live="polite">
-          <h3>تم توثيق الإقرار بنجاح</h3>
-          <p>اسم المعلمة: <strong id="confirmedName"></strong></p>
-          <p>تاريخ ووقت الاعتماد: <span id="confirmedDate"></span></p>
-          <p class="muted">تم إنشاء هذا التأكيد في هذا الجهاز فقط؛ لا تُرسل البيانات إلى خادم.</p>
-          <div class="no-print"><button id="printAck" class="button button-primary" type="button">طباعة الإقرار</button> <button id="editAck" class="button button-secondary" type="button">تعديل الإقرار</button></div>
+        <div id="microsoftFormSetup" class="type-box">
+          <h4>إعداد تسجيل الحضور في Excel</h4>
+          <p>لربط الأسماء بملف Excel، أنشئي نموذج Microsoft Forms للحضور، ثم افتحي الردود في Excel. بعد ذلك أرسلي رابط التضمين الخاص بالنموذج لإضافته هنا.</p>
+          <p><a href="https://forms.office.com/" target="_blank" rel="noopener">فتح Microsoft Forms</a></p>
         </div>
+        <iframe id="microsoftForm" class="hidden" title="نموذج إقرار الحضور في Microsoft Forms" style="height: min(80vh, 900px); aspect-ratio: auto"></iframe>
       </article>
     </section>
   </main>
@@ -252,9 +225,23 @@
 
   <script>
     (() => {
+      const MICROSOFT_FORM_EMBED_URL = "";
       const byId = (id) => document.getElementById(id);
       let toastTimer;
 
+      if (MICROSOFT_FORM_EMBED_URL) {
+        try {
+          const formUrl = new URL(MICROSOFT_FORM_EMBED_URL);
+          if (!["forms.office.com", "forms.microsoft.com"].includes(formUrl.hostname)) {
+            throw new Error("Unsupported Microsoft Forms host");
+          }
+          byId("microsoftForm").src = formUrl.href;
+          byId("microsoftForm").classList.remove("hidden");
+          byId("microsoftFormSetup").classList.add("hidden");
+        } catch (error) {
+          byId("microsoftFormSetup").textContent = "تعذر تحميل نموذج الحضور. يرجى التحقق من رابط تضمين Microsoft Forms.";
+        }
+      }
       function toast(message) {
         const element = byId("toast");
         element.textContent = message;
@@ -263,29 +250,6 @@
         toastTimer = setTimeout(() => element.classList.remove("visible"), 2600);
       }
 
-      byId("ackForm").addEventListener("submit", (event) => {
-        event.preventDefault();
-        const name = byId("teacherName").value.trim();
-        const error = byId("formError");
-        if (!byId("ackCheckbox").checked || name.length < 3) {
-          error.textContent = "يرجى تحديد مربع الموافقة وإدخال اسم المعلمة (3 أحرف على الأقل).";
-          error.classList.remove("hidden");
-          return;
-        }
-        error.classList.add("hidden");
-        byId("confirmedName").textContent = name;
-        byId("confirmedDate").textContent = new Intl.DateTimeFormat("ar-SA", {
-          dateStyle: "full", timeStyle: "short"
-        }).format(new Date());
-        byId("ackForm").classList.add("hidden");
-        byId("ackConfirmation").classList.remove("hidden");
-      });
-
-      byId("editAck").addEventListener("click", () => {
-        byId("ackConfirmation").classList.add("hidden");
-        byId("ackForm").classList.remove("hidden");
-      });
-      byId("printAck").addEventListener("click", () => window.print());
       byId("shareButton").addEventListener("click", async () => {
         try {
           if (navigator.share) await navigator.share({ title: document.title, url: location.href });

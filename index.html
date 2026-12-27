@@ -201,7 +201,24 @@
       <div class="section-heading"><p>المحتوى الإثرائي</p><h2>المواد التدريبية للورشة</h2><div class="heading-rule"></div></div>
       <article class="card resource-card">
         <div class="resource-head">
-          <div><h3>الحقيبة التدريبية (PDF)</h3><p>أرفقي ملف PDF لمعاينته هنا أو فتحه في نافذة جديدة.</p></div>
+          <div><h3>مقطع الورشة</h3><p>الفيديو مرفق بالموقع ويمكن تشغيله أو تنزيله في أي وقت.</p></div>
+          <a class="button button-secondary no-print" href="media/lesson-video.mp4" download="lesson-video.mp4">تنزيل المقطع</a>
+        </div>
+        <video controls playsinline preload="metadata" aria-label="مقطع الورشة">
+          <source src="media/lesson-video.mp4" type="video/mp4">
+          عذراً، متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+      </article>
+      <article class="card resource-card">
+        <div class="resource-head">
+          <div><h3>دليل أسئلة مقابلات المعلمين</h3><p>ملف PDF مرفق دائماً بالموقع للمعاينة أو التنزيل.</p></div>
+          <a class="button button-secondary no-print" href="media/teacher-interview-guide.pdf" target="_blank" rel="noopener">فتح الدليل</a>
+        </div>
+        <iframe src="media/teacher-interview-guide.pdf" title="دليل أسئلة مقابلات المعلمين" style="height: min(75vh, 760px); aspect-ratio: auto"></iframe>
+      </article>
+      <article class="card resource-card">
+        <div class="resource-head">
+          <div><h3>إضافة ملف PDF آخر</h3><p>يمكن إرفاق ملف PDF إضافي للمعاينة المؤقتة على هذا الجهاز.</p></div>
           <label class="button button-primary no-print" for="pdfInput">اختيار ملف PDF</label>
           <input id="pdfInput" class="hidden" type="file" accept="application/pdf,.pdf">
         </div>

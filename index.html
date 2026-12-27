@@ -225,14 +225,14 @@
 
   <script>
     (() => {
-      const MICROSOFT_FORM_EMBED_URL = "";
+      const MICROSOFT_FORM_EMBED_URL = "https://forms.cloud.microsoft/r/gv61RctAsH?origin=lprLink";
       const byId = (id) => document.getElementById(id);
       let toastTimer;
 
       if (MICROSOFT_FORM_EMBED_URL) {
         try {
           const formUrl = new URL(MICROSOFT_FORM_EMBED_URL);
-          if (!["forms.office.com", "forms.microsoft.com"].includes(formUrl.hostname)) {
+          if (!["forms.office.com", "forms.microsoft.com", "forms.cloud.microsoft"].includes(formUrl.hostname)) {
             throw new Error("Unsupported Microsoft Forms host");
           }
           byId("microsoftForm").src = formUrl.href;

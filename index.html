@@ -216,41 +216,6 @@
         </div>
         <iframe src="media/teacher-interview-guide.pdf" title="دليل أسئلة مقابلات المعلمين" style="height: min(75vh, 760px); aspect-ratio: auto"></iframe>
       </article>
-      <article class="card resource-card">
-        <div class="resource-head">
-          <div><h3>إضافة ملف PDF آخر</h3><p>يمكن إرفاق ملف PDF إضافي للمعاينة المؤقتة على هذا الجهاز.</p></div>
-          <label class="button button-primary no-print" for="pdfInput">اختيار ملف PDF</label>
-          <input id="pdfInput" class="hidden" type="file" accept="application/pdf,.pdf">
-        </div>
-        <div class="drop-zone no-print" id="pdfDrop" role="button" tabindex="0" aria-label="اختاري أو اسحبي ملف PDF هنا">
-          <p><strong>اضغطي هنا أو اسحبي ملف PDF إلى هذه المنطقة</strong></p>
-          <p class="muted">تتم المعاينة على جهازك ولا يُرفع الملف إلى خادم.</p>
-        </div>
-        <div id="pdfResult" class="hidden">
-          <div class="file-row">
-            <div class="file-info"><strong id="pdfName"></strong><div class="muted" id="pdfSize"></div></div>
-            <div class="file-actions no-print"><a id="pdfOpen" class="button button-secondary" target="_blank" rel="noopener">فتح الملف</a><button id="pdfRemove" type="button" class="button button-danger">إزالة</button></div>
-          </div>
-          <iframe id="pdfFrame" title="معاينة ملف الحقيبة التدريبية" class="hidden"></iframe>
-        </div>
-      </article>
-
-      <article class="card resource-card">
-        <div class="resource-head">
-          <div><h3>مقطع فيديو</h3><p>أرفقي فيديو من جهازك أو أضيفي رابط يوتيوب أو رابط فيديو مباشر.</p></div>
-          <label class="button button-secondary no-print" for="videoInput">رفع ملف فيديو</label>
-          <input id="videoInput" class="hidden" type="file" accept="video/mp4,video/webm,video/ogg">
-        </div>
-        <div class="url-row no-print">
-          <input id="videoUrl" class="url-input" type="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="رابط الفيديو">
-          <button id="addVideo" class="button button-primary" type="button">إضافة الرابط</button>
-        </div>
-        <p id="videoError" class="error hidden" role="alert"></p>
-        <div id="videoResult" class="hidden">
-          <div class="file-row"><strong id="videoLabel"></strong><button id="videoRemove" type="button" class="button button-danger no-print">إزالة الفيديو</button></div>
-          <div id="videoPlayer"></div>
-        </div>
-      </article>
     </section>
 
     <section class="section container" id="acknowledgment">
@@ -288,8 +253,6 @@
   <script>
     (() => {
       const byId = (id) => document.getElementById(id);
-      let pdfUrl = null;
-      let videoUrl = null;
       let toastTimer;
 
       function toast(message) {
@@ -299,132 +262,6 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => element.classList.remove("visible"), 2600);
       }
-
-      function setPdf(file) {
-        if (!file) return;
-        if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-          toast("يرجى اختيار ملف بصيغة PDF فقط");
-          return;
-        }
-        if (pdfUrl) URL.revokeObjectURL(pdfUrl);
-        pdfUrl = URL.createObjectURL(file);
-        byId("pdfName").textContent = file.name;
-        byId("pdfSize").textContent = `الحجم: ${(file.size / 1048576).toFixed(2)} ميجابايت`;
-        byId("pdfOpen").href = pdfUrl;
-        byId("pdfFrame").src = pdfUrl;
-        byId("pdfFrame").classList.remove("hidden");
-        byId("pdfDrop").classList.add("hidden");
-        byId("pdfResult").classList.remove("hidden");
-        toast("تم إرفاق الحقيبة التدريبية");
-      }
-
-      function removePdf() {
-        if (pdfUrl) URL.revokeObjectURL(pdfUrl);
-        pdfUrl = null;
-        byId("pdfInput").value = "";
-        byId("pdfFrame").removeAttribute("src");
-        byId("pdfFrame").classList.add("hidden");
-        byId("pdfResult").classList.add("hidden");
-        byId("pdfDrop").classList.remove("hidden");
-      }
-
-      byId("pdfInput").addEventListener("change", (event) => setPdf(event.target.files[0]));
-      byId("pdfRemove").addEventListener("click", removePdf);
-      const pdfDrop = byId("pdfDrop");
-      pdfDrop.addEventListener("click", () => byId("pdfInput").click());
-      pdfDrop.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          byId("pdfInput").click();
-        }
-      });
-      ["dragenter", "dragover"].forEach((name) => pdfDrop.addEventListener(name, (event) => {
-        event.preventDefault();
-        pdfDrop.classList.add("dragging");
-      }));
-      ["dragleave", "drop"].forEach((name) => pdfDrop.addEventListener(name, (event) => {
-        event.preventDefault();
-        pdfDrop.classList.remove("dragging");
-      }));
-      pdfDrop.addEventListener("drop", (event) => setPdf(event.dataTransfer.files[0]));
-
-      function youtubeId(url) {
-        const host = url.hostname.toLowerCase();
-        if (host === "youtu.be" || host.endsWith(".youtu.be")) return url.pathname.split("/").filter(Boolean)[0] || null;
-        if (host === "youtube.com" || host.endsWith(".youtube.com")) {
-          if (url.pathname === "/watch") return url.searchParams.get("v");
-          const match = url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/);
-          return match ? match[1] : null;
-        }
-        return null;
-      }
-
-      function displayVideo(source, label, isYouTube) {
-        const player = byId("videoPlayer");
-        player.replaceChildren();
-        if (videoUrl && videoUrl !== source) URL.revokeObjectURL(videoUrl);
-        videoUrl = !isYouTube && source.startsWith("blob:") ? source : null;
-        if (isYouTube) {
-          const frame = document.createElement("iframe");
-          frame.src = source;
-          frame.title = "مشغل فيديو يوتيوب";
-          frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-          frame.allowFullscreen = true;
-          player.append(frame);
-        } else {
-          const video = document.createElement("video");
-          video.src = source;
-          video.controls = true;
-          video.playsInline = true;
-          player.append(video);
-        }
-        byId("videoLabel").textContent = label;
-        byId("videoError").classList.add("hidden");
-        byId("videoResult").classList.remove("hidden");
-      }
-
-      function removeVideo() {
-        if (videoUrl) URL.revokeObjectURL(videoUrl);
-        videoUrl = null;
-        byId("videoInput").value = "";
-        byId("videoUrl").value = "";
-        byId("videoPlayer").replaceChildren();
-        byId("videoResult").classList.add("hidden");
-      }
-
-      byId("videoInput").addEventListener("change", (event) => {
-        const file = event.target.files[0];
-        if (!file) return;
-        if (!file.type.startsWith("video/")) {
-          byId("videoError").textContent = "يرجى اختيار ملف فيديو صالح.";
-          byId("videoError").classList.remove("hidden");
-          event.target.value = "";
-          return;
-        }
-        videoUrl = URL.createObjectURL(file);
-        displayVideo(videoUrl, `ملف فيديو: ${file.name}`, false);
-      });
-
-      byId("addVideo").addEventListener("click", () => {
-        const raw = byId("videoUrl").value.trim();
-        const error = byId("videoError");
-        let url;
-        try {
-          url = new URL(raw);
-          if (!["http:", "https:"].includes(url.protocol)) throw new Error("Unsupported protocol");
-        } catch {
-          error.textContent = "أدخلي رابط فيديو صالحاً يبدأ بـ https:// أو http://.";
-          error.classList.remove("hidden");
-          return;
-        }
-        const id = youtubeId(url);
-        if (id && /^[\w-]{11}$/.test(id)) {
-          displayVideo(`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`, "مقطع يوتيوب مرفق", true);
-        } else {
-          displayVideo(url.href, `رابط فيديو: ${url.hostname}`, false);
-        }
-      });
-      byId("videoRemove").addEventListener("click", removeVideo);
 
       byId("ackForm").addEventListener("submit", (event) => {
         event.preventDefault();
@@ -459,10 +296,6 @@
         } catch (error) {
           if (error.name !== "AbortError") toast("تعذر مشاركة الرابط. انسخي عنوان الموقع من المتصفح.");
         }
-      });
-      window.addEventListener("beforeunload", () => {
-        if (pdfUrl) URL.revokeObjectURL(pdfUrl);
-        if (videoUrl) URL.revokeObjectURL(videoUrl);
       });
     })();
   </script>

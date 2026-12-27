@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="رحلة التقويم: منصة الورشة التدريبية للتعريف بالتقويم المدرسي ومجالاته.">
+  <title>رحلة التقويم | ورشة التقويم المدرسي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #29271f;
+      --muted: #716d61;
+      --gold: #aa8544;
+      --gold-dark: #785b29;
+      --gold-pale: #f5efdf;
+      --paper: #fbfaf7;
+      --line: #e8e1d2;
+      --green: #17634c;
+      --red: #a33535;
+      font-family: "Tajawal", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    button, input { font: inherit; }
+    button, a, input { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    .container { width: min(100% - 2rem, 760px); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 5; background: #ffffffed;
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+    .brand-mark {
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 15px;
+      color: white; background: linear-gradient(145deg, #8b6a32, #cfb16e);
+      box-shadow: 0 5px 14px #aa854433;
+    }
+    .brand-title { font: 800 1.08rem "Cairo", sans-serif; line-height: 1.3; }
+    .brand-caption { font-size: .78rem; color: var(--gold-dark); }
+    .icon-button {
+      border: 1px solid var(--line); color: var(--gold-dark); background: var(--gold-pale);
+      width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+    }
+    .hero {
+      padding: 4.1rem 0 3rem; text-align: center; border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at top, #f3ead3 0, transparent 55%), var(--paper);
+    }
+    .hero-kicker { color: var(--green); font-weight: 700; letter-spacing: .02em; }
+    h1, h2, h3, h4 { font-family: "Cairo", sans-serif; }
+    h1 { margin: .5rem 0; font-size: clamp(2.6rem, 8vw, 4.1rem); line-height: 1.3; color: var(--gold-dark); }
+    h2 { font-size: clamp(1.65rem, 5vw, 2.25rem); margin: 0; }
+    h3 { font-size: 1.35rem; margin: 0; }
+    .school { font-size: clamp(1rem, 3vw, 1.25rem); font-weight: 700; }
+    .presenter { color: var(--gold-dark); font-weight: 700; margin-top: .5rem; }
+    .section { padding-block: 3.5rem; }
+    .section-heading { text-align: center; margin-bottom: 1.6rem; }
+    .section-heading p { color: var(--gold-dark); margin: 0 0 .25rem; font-weight: 700; }
+    .heading-rule { width: 58px; height: 4px; border-radius: 9px; background: var(--gold); margin: .7rem auto 0; }
+    .card {
+      background: white; border: 1px solid var(--line); border-top: 4px solid var(--gold);
+      border-radius: 22px; padding: clamp(1.2rem, 4vw, 2rem);
+      box-shadow: 0 10px 28px #614b1c0e; margin-bottom: 1rem;
+    }
+    .card-title { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+    .card-icon {
+      display: grid; place-items: center; flex: 0 0 42px; height: 42px;
+      border-radius: 14px; background: var(--gold-pale); color: var(--gold-dark);
+    }
+    .goals { display: grid; gap: .8rem; margin: 1.5rem 0 0; padding: 0; list-style: none; text-align: start; }
+    .goals li { display: flex; align-items: flex-start; gap: .7rem; line-height: 1.8; }
+    .check { color: var(--green); font-weight: 800; }
+    .intro-copy { color: #48453d; line-height: 1.9; margin: 0; }
+    .type-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .type-box { background: #faf8f2; border: 1px solid var(--line); border-radius: 16px; padding: 1rem; }
+    .type-box h4 { margin: 0 0 .25rem; color: var(--gold-dark); font-size: 1rem; }
+    .type-box p { margin: 0; color: #555147; line-height: 1.75; }
+    .domains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+    .domain { background: #faf8f2; border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1rem; font-weight: 700; }
+    .resource-card { padding: clamp(1.1rem, 4vw, 1.7rem); }
+    .resource-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .resource-head p { margin: .2rem 0 0; color: var(--muted); font-size: .9rem; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 42px;
+      border: 1px solid var(--gold); border-radius: 12px; padding: .55rem 1rem; cursor: pointer;
+      text-decoration: none; font-weight: 700; transition: transform .15s, background .15s;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { background: linear-gradient(135deg, #92713a, #c6a45e); color: white; border-color: transparent; }
+    .button-secondary { background: white; color: var(--gold-dark); }
+    .button-danger { background: #fff7f6; color: var(--red); border-color: #e8cccc; }
+    .drop-zone {
+      cursor: pointer; text-align: center; border: 2px dashed #c6ad78; background: #fbf9f3;
+      padding: 1.3rem; border-radius: 16px; margin-top: 1rem;
+    }
+    .drop-zone:hover, .drop-zone.dragging { background: var(--gold-pale); border-color: var(--gold-dark); }
+    .drop-zone p { margin: .2rem; }
+    .muted { color: var(--muted); font-size: .85rem; }
+    .file-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .7rem; padding: .8rem; background: #f8f5ec; border: 1px solid var(--line); border-radius: 14px; margin-top: 1rem; }
+    .file-info { min-width: 0; }
+    .file-info strong { overflow-wrap: anywhere; }
+    .file-actions { display: flex; gap: .5rem; }
+    iframe, video { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #151515; border-radius: 14px; margin-top: .8rem; }
+    .url-row { display: flex; gap: .6rem; margin-top: 1rem; }
+    .url-input, .name-input { width: 100%; border: 1px solid var(--line); background: #fffefa; border-radius: 12px; padding: .8rem .9rem; outline: none; }
+    .url-input:focus, .name-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px #aa854422; }
+    .url-input { direction: ltr; text-align: left; }
+    .error { color: var(--red); font-weight: 700; margin: .65rem 0 0; }
+    .hidden { display: none !important; }
+    .ack-label { display: flex; gap: .8rem; align-items: flex-start; background: #faf8f2; padding: 1rem; border: 1px solid var(--line); border-radius: 15px; line-height: 1.8; cursor: pointer; }
+    .ack-label input { accent-color: var(--gold-dark); width: 20px; height: 20px; margin-top: .25rem; flex: 0 0 auto; }
+    .form-field { display: block; margin-top: 1rem; font-weight: 700; }
+    .form-field input { display: block; margin-top: .4rem; }
+    .submit-button { width: 100%; margin-top: 1.2rem; min-height: 52px; font-size: 1.05rem; }
+    .confirmation { text-align: center; background: #faf8f2; border: 2px solid var(--gold); border-radius: 18px; padding: 1.5rem; }
+    .confirmation h3 { margin-bottom: .5rem; }
+    .confirmation p { line-height: 1.7; }
+    .toast { position: fixed; z-index: 10; bottom: 1.2rem; left: 50%; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none; background: var(--ink); color: white; border-radius: 99px; padding: .7rem 1.2rem; transition: .2s; text-align: center; max-width: calc(100% - 2rem); }
+    .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+    footer { text-align: center; background: white; border-top: 1px solid var(--line); padding: 1.8rem 1rem; line-height: 1.8; }
+    footer strong { font-family: "Cairo", sans-serif; }
+    .no-print {}
+    @media (max-width: 560px) {
+      .hero { padding-top: 3rem; }
+      .type-grid, .domains { grid-template-columns: 1fr; }
+      .resource-head { align-items: flex-start; flex-direction: column; }
+      .url-row { flex-direction: column; }
+      .file-actions { width: 100%; }
+      .file-actions .button { flex: 1; }
+    }
+    @media print {
+      .topbar, footer, .no-print, #training-bag, .toast { display: none !important; }
+      .hero, .section { padding-block: 1rem; }
+      body, .card { background: white !important; box-shadow: none !important; }
+      #acknowledgment { padding: 0; }
+      #ackForm { display: none !important; }
+      #ackConfirmation { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="العودة إلى بداية الموقع">
+        <span class="brand-mark" aria-hidden="true">✧</span>
+        <span><span class="brand-title">رحلة التقويم</span><br><span class="brand-caption">منصة الورشة التدريبية</span></span>
+      </a>
+      <button class="icon-button no-print" id="shareButton" type="button" title="مشاركة الرابط" aria-label="مشاركة رابط الموقع">↗</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-kicker">ورشة تدريبية للتطوير والتميّز</div>
+        <h1>رحلة التقويم</h1>
+        <div class="school">ابتدائية ومتوسطة تحفيظ القرآن الكريم الثانية</div>
+        <div class="presenter">إعداد وتقديم: أ. منى آل قعديه</div>
+        <article class="card" style="text-align:right;margin:2rem auto 0">
+          <div class="card-title"><span class="card-icon" aria-hidden="true">◎</span><h2>أهداف الورشة</h2></div>
+          <ul class="goals">
+            <li><span class="check">✓</span><span>التعرف على مفهوم التقويم المدرسي وأهميته في تطوير الأداء.</span></li>
+            <li><span class="check">✓</span><span>التمييز بين أنواع التقويم المدرسي (الذاتي والخارجي).</span></li>
+            <li><span class="check">✓</span><span>استيعاب مجالات التقويم المدرسي الأربعة ومعاييرها.</span></li>
+            <li><span class="check">✓</span><span>توظيف نتائج التقويم في تحسين نواتج التعلم والبيئة المدرسية.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="intro">
+      <div class="section-heading"><p>مقدمة الورشة</p><h2>عن التقويم المدرسي</h2><div class="heading-rule"></div></div>
+      <article class="card">
+        <div class="card-title"><span class="card-icon" aria-hidden="true">✦</span><h3>مفهوم التقويم المدرسي</h3></div>
+        <p class="intro-copy">عملية منظمة ومستمرة لجمع وتحليل المعلومات حول أداء المدرسة والعمليات التعليمية، بهدف قياس مدى تحقق الأهداف وتحسين الجودة.</p>
+      </article>
+      <article class="card">
+        <div class="card-title"><span class="card-icon" aria-hidden="true">◇</span><h3>أنواع التقويم المدرسي</h3></div>
+        <div class="type-grid">
+          <div class="type-box"><h4>التقويم الذاتي</h4><p>تقوم به المدرسة بنفسها لقياس أدائها وتحديد نقاط القوة وأولويات التطوير.</p></div>
+          <div class="type-box"><h4>التقويم الخارجي</h4><p>تنفذه جهات مختصة لتقديم تغذية راجعة موضوعية ومستقلة.</p></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-title"><span class="card-icon" aria-hidden="true">▦</span><h3>مجالات التقويم المدرسي الرئيسية</h3></div>
+        <div class="domains">
+          <div class="domain">القيادة المدرسية</div><div class="domain">التعليم والتعلم</div>
+          <div class="domain">نواتج التعلم</div><div class="domain">البيئة المدرسية</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section container" id="training-bag">
+      <div class="section-heading"><p>المحتوى الإثرائي</p><h2>المواد التدريبية للورشة</h2><div class="heading-rule"></div></div>
+      <article class="card resource-card">
+        <div class="resource-head">
+          <div><h3>الحقيبة التدريبية (PDF)</h3><p>أرفقي ملف PDF لمعاينته هنا أو فتحه في نافذة جديدة.</p></div>
+          <label class="button button-primary no-print" for="pdfInput">اختيار ملف PDF</label>
+          <input id="pdfInput" class="hidden" type="file" accept="application/pdf,.pdf">
+        </div>
+        <div class="drop-zone no-print" id="pdfDrop" role="button" tabindex="0" aria-label="اختاري أو اسحبي ملف PDF هنا">
+          <p><strong>اضغطي هنا أو اسحبي ملف PDF إلى هذه المنطقة</strong></p>
+          <p class="muted">تتم المعاينة على جهازك ولا يُرفع الملف إلى خادم.</p>
+        </div>
+        <div id="pdfResult" class="hidden">
+          <div class="file-row">
+            <div class="file-info"><strong id="pdfName"></strong><div class="muted" id="pdfSize"></div></div>
+            <div class="file-actions no-print"><a id="pdfOpen" class="button button-secondary" target="_blank" rel="noopener">فتح الملف</a><button id="pdfRemove" type="button" class="button button-danger">إزالة</button></div>
+          </div>
+          <iframe id="pdfFrame" title="معاينة ملف الحقيبة التدريبية" class="hidden"></iframe>
+        </div>
+      </article>
+
+      <article class="card resource-card">
+        <div class="resource-head">
+          <div><h3>مقطع فيديو</h3><p>أرفقي فيديو من جهازك أو أضيفي رابط يوتيوب أو رابط فيديو مباشر.</p></div>
+          <label class="button button-secondary no-print" for="videoInput">رفع ملف فيديو</label>
+          <input id="videoInput" class="hidden" type="file" accept="video/mp4,video/webm,video/ogg">
+        </div>
+        <div class="url-row no-print">
+          <input id="videoUrl" class="url-input" type="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="رابط الفيديو">
+          <button id="addVideo" class="button button-primary" type="button">إضافة الرابط</button>
+        </div>
+        <p id="videoError" class="error hidden" role="alert"></p>
+        <div id="videoResult" class="hidden">
+          <div class="file-row"><strong id="videoLabel"></strong><button id="videoRemove" type="button" class="button button-danger no-print">إزالة الفيديو</button></div>
+          <div id="videoPlayer"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section container" id="acknowledgment">
+      <div class="section-heading"><p>التوثيق الإلكتروني</p><h2>إقرار بالاطلاع</h2><div class="heading-rule"></div></div>
+      <article class="card">
+        <form id="ackForm">
+          <label class="ack-label" for="ackCheckbox">
+            <input id="ackCheckbox" type="checkbox" required>
+            <span>أقر بالاطلاع على محتوى ورشة العمل <strong>رحلة التقويم</strong> ومرفقاتها المتاحة.</span>
+          </label>
+          <label class="form-field" for="teacherName">اسم المعلمة <span style="color:var(--red)">*</span>
+            <input id="teacherName" class="name-input" type="text" minlength="3" maxlength="100" required autocomplete="name" placeholder="مثال: سارة عبدالله العتيبي">
+          </label>
+          <p id="formError" class="error hidden" role="alert"></p>
+          <button class="button button-primary submit-button no-print" type="submit">✓　إرسال الإقرار</button>
+        </form>
+        <div id="ackConfirmation" class="confirmation hidden" aria-live="polite">
+          <h3>تم توثيق الإقرار بنجاح</h3>
+          <p>اسم المعلمة: <strong id="confirmedName"></strong></p>
+          <p>تاريخ ووقت الاعتماد: <span id="confirmedDate"></span></p>
+          <p class="muted">تم إنشاء هذا التأكيد في هذا الجهاز فقط؛ لا تُرسل البيانات إلى خادم.</p>
+          <div class="no-print"><button id="printAck" class="button button-primary" type="button">طباعة الإقرار</button> <button id="editAck" class="button button-secondary" type="button">تعديل الإقرار</button></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>
+    <strong>ابتدائية ومتوسطة تحفيظ القرآن الكريم الثانية</strong><br>
+    إعداد وتقديم: أ. منى آل قعديه<br>
+    <span class="muted">جميع الحقوق محفوظة © 2026</span>
+  </footer>
+
+  <script>
+    (() => {
+      const byId = (id) => document.getElementById(id);
+      let pdfUrl = null;
+      let videoUrl = null;
+      let toastTimer;
+
+      function toast(message) {
+        const element = byId("toast");
+        element.textContent = message;
+        element.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => element.classList.remove("visible"), 2600);
+      }
+
+      function setPdf(file) {
+        if (!file) return;
+        if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+          toast("يرجى اختيار ملف بصيغة PDF فقط");
+          return;
+        }
+        if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+        pdfUrl = URL.createObjectURL(file);
+        byId("pdfName").textContent = file.name;
+        byId("pdfSize").textContent = `الحجم: ${(file.size / 1048576).toFixed(2)} ميجابايت`;
+        byId("pdfOpen").href = pdfUrl;
+        byId("pdfFrame").src = pdfUrl;
+        byId("pdfFrame").classList.remove("hidden");
+        byId("pdfDrop").classList.add("hidden");
+        byId("pdfResult").classList.remove("hidden");
+        toast("تم إرفاق الحقيبة التدريبية");
+      }
+
+      function removePdf() {
+        if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+        pdfUrl = null;
+        byId("pdfInput").value = "";
+        byId("pdfFrame").removeAttribute("src");
+        byId("pdfFrame").classList.add("hidden");
+        byId("pdfResult").classList.add("hidden");
+        byId("pdfDrop").classList.remove("hidden");
+      }
+
+      byId("pdfInput").addEventListener("change", (event) => setPdf(event.target.files[0]));
+      byId("pdfRemove").addEventListener("click", removePdf);
+      const pdfDrop = byId("pdfDrop");
+      pdfDrop.addEventListener("click", () => byId("pdfInput").click());
+      pdfDrop.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          byId("pdfInput").click();
+        }
+      });
+      ["dragenter", "dragover"].forEach((name) => pdfDrop.addEventListener(name, (event) => {
+        event.preventDefault();
+        pdfDrop.classList.add("dragging");
+      }));
+      ["dragleave", "drop"].forEach((name) => pdfDrop.addEventListener(name, (event) => {
+        event.preventDefault();
+        pdfDrop.classList.remove("dragging");
+      }));
+      pdfDrop.addEventListener("drop", (event) => setPdf(event.dataTransfer.files[0]));
+
+      function youtubeId(url) {
+        const host = url.hostname.toLowerCase();
+        if (host === "youtu.be" || host.endsWith(".youtu.be")) return url.pathname.split("/").filter(Boolean)[0] || null;
+        if (host === "youtube.com" || host.endsWith(".youtube.com")) {
+          if (url.pathname === "/watch") return url.searchParams.get("v");
+          const match = url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/);
+          return match ? match[1] : null;
+        }
+        return null;
+      }
+
+      function displayVideo(source, label, isYouTube) {
+        const player = byId("videoPlayer");
+        player.replaceChildren();
+        if (videoUrl && videoUrl !== source) URL.revokeObjectURL(videoUrl);
+        videoUrl = !isYouTube && source.startsWith("blob:") ? source : null;
+        if (isYouTube) {
+          const frame = document.createElement("iframe");
+          frame.src = source;
+          frame.title = "مشغل فيديو يوتيوب";
+          frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          frame.allowFullscreen = true;
+          player.append(frame);
+        } else {
+          const video = document.createElement("video");
+          video.src = source;
+          video.controls = true;
+          video.playsInline = true;
+          player.append(video);
+        }
+        byId("videoLabel").textContent = label;
+        byId("videoError").classList.add("hidden");
+        byId("videoResult").classList.remove("hidden");
+      }
+
+      function removeVideo() {
+        if (videoUrl) URL.revokeObjectURL(videoUrl);
+        videoUrl = null;
+        byId("videoInput").value = "";
+        byId("videoUrl").value = "";
+        byId("videoPlayer").replaceChildren();
+        byId("videoResult").classList.add("hidden");
+      }
+
+      byId("videoInput").addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("video/")) {
+          byId("videoError").textContent = "يرجى اختيار ملف فيديو صالح.";
+          byId("videoError").classList.remove("hidden");
+          event.target.value = "";
+          return;
+        }
+        videoUrl = URL.createObjectURL(file);
+        displayVideo(videoUrl, `ملف فيديو: ${file.name}`, false);
+      });
+
+      byId("addVideo").addEventListener("click", () => {
+        const raw = byId("videoUrl").value.trim();
+        const error = byId("videoError");
+        let url;
+        try {
+          url = new URL(raw);
+          if (!["http:", "https:"].includes(url.protocol)) throw new Error("Unsupported protocol");
+        } catch {
+          error.textContent = "أدخلي رابط فيديو صالحاً يبدأ بـ https:// أو http://.";
+          error.classList.remove("hidden");
+          return;
+        }
+        const id = youtubeId(url);
+        if (id && /^[\w-]{11}$/.test(id)) {
+          displayVideo(`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`, "مقطع يوتيوب مرفق", true);
+        } else {
+          displayVideo(url.href, `رابط فيديو: ${url.hostname}`, false);
+        }
+      });
+      byId("videoRemove").addEventListener("click", removeVideo);
+
+      byId("ackForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = byId("teacherName").value.trim();
+        const error = byId("formError");
+        if (!byId("ackCheckbox").checked || name.length < 3) {
+          error.textContent = "يرجى تحديد مربع الموافقة وإدخال اسم المعلمة (3 أحرف على الأقل).";
+          error.classList.remove("hidden");
+          return;
+        }
+        error.classList.add("hidden");
+        byId("confirmedName").textContent = name;
+        byId("confirmedDate").textContent = new Intl.DateTimeFormat("ar-SA", {
+          dateStyle: "full", timeStyle: "short"
+        }).format(new Date());
+        byId("ackForm").classList.add("hidden");
+        byId("ackConfirmation").classList.remove("hidden");
+      });
+
+      byId("editAck").addEventListener("click", () => {
+        byId("ackConfirmation").classList.add("hidden");
+        byId("ackForm").classList.remove("hidden");
+      });
+      byId("printAck").addEventListener("click", () => window.print());
+      byId("shareButton").addEventListener("click", async () => {
+        try {
+          if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+          else {
+            await navigator.clipboard.writeText(location.href);
+            toast("تم نسخ رابط الموقع للمشاركة");
+          }
+        } catch (error) {
+          if (error.name !== "AbortError") toast("تعذر مشاركة الرابط. انسخي عنوان الموقع من المتصفح.");
+        }
+      });
+      window.addEventListener("beforeunload", () => {
+        if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+        if (videoUrl) URL.revokeObjectURL(videoUrl);
+      });
+    })();
+  </script>
+</body>
+</html>
